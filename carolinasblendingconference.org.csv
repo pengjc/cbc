@@ -1,0 +1,32 @@
+﻿MX records
+Priority,Host name,Points to address or value,TTL
+0,@,carolinasblendingconference-org.mail.protection.outlook.com,3600
+
+CNAME records
+Host name,Points to address or value,TTL
+_20bd2b5c85542c81d2a1f62b0bde0db9,_20fcc569e7c88dccb2f9c4d659192730.jkddzztszm.acm-validations.aws,3600
+www,d141y1e3rxb85r.cloudfront.net,3600
+autodiscover,autodiscover.outlook.com,3600
+lyncdiscover,webdir.online.lync.com,3600
+sip,sipdir.online.lync.com,3600
+enterpriseenrollment,enterpriseenrollment-s.manage.microsoft.com,3600
+enterpriseregistration,enterpriseregistration.windows.net,3600
+selector1._domainkey,selector1-carolinasblendingconference-org._domainkey.thechurchincolumbia.d-v1.dkim.mail.microsoft,3600
+selector2._domainkey,selector2-carolinasblendingconference-org._domainkey.thechurchincolumbia.d-v1.dkim.mail.microsoft,3600
+
+TXT records
+TXT name,TXT value,TTL
+_dmarc,v=DMARC1; p=none; rua=mailto:dmarc@carolinasblendingconference.org,3600
+@,v=spf1 include:spf.protection.outlook.com -all,3600
+
+SRV records
+Service,Protocol,Port,Weight,Priority,TTL,Name,Target
+_sipfederationtls,_tcp,5061,1,100,3600,@,sipfed.online.lync.com
+_sip,_tls,443,1,100,3600,@,sipdir.online.lync.com
+
+NS records
+Points to address or value
+ns1.bdm.microsoftonline.com
+ns2.bdm.microsoftonline.com
+ns3.bdm.microsoftonline.com
+ns4.bdm.microsoftonline.com

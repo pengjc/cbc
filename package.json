@@ -1,0 +1,30 @@
+{
+  "name": "carolinas-blending-conference-website",
+  "version": "1.0.0",
+  "description": "Website for Carolinas Blending Conference",
+  "main": "index.js",
+  "scripts": {
+    "dev": "live-server src --port=8080 --open=/index.html",
+    "start": "npm run dev",
+    "sync": "npm run sync:html && npm run sync:css && npm run sync:other",
+    "sync:html": "dotenv -e .env -- bash -c 'aws s3 sync ./src s3://$AWS_S3_BUCKET --exclude \"*\" --include \"*.html\" --content-type \"text/html\" --cache-control \"public, max-age=3600\" --delete'",
+    "sync:css": "dotenv -e .env -- bash -c 'aws s3 sync ./src s3://$AWS_S3_BUCKET --exclude \"*\" --include \"*.css\" --content-type \"text/css\" --cache-control \"public, max-age=86400\" --delete'",
+    "sync:other": "dotenv -e .env -- bash -c 'aws s3 sync ./src s3://$AWS_S3_BUCKET --exclude \"*.html\" --exclude \"*.css\" --exclude \".DS_Store\" --cache-control \"public, max-age=3600\" --delete'",
+    "invalidate": "dotenv -e .env -- bash -c 'aws cloudfront create-invalidation --distribution-id $AWS_CLOUDFRONT_DISTRIBUTION_ID --paths \"/*\"'",
+    "deploy": "npm run sync && npm run invalidate",
+    "deploy:dry-run": "dotenv -e .env -- bash -c 'aws s3 sync ./src s3://$AWS_S3_BUCKET --exclude \".DS_Store\" --dryrun'",
+    "check-env": "dotenv -e .env -- bash -c 'echo \"AWS_S3_BUCKET: $AWS_S3_BUCKET\"; echo \"AWS_CLOUDFRONT_DISTRIBUTION_ID: $AWS_CLOUDFRONT_DISTRIBUTION_ID\"; echo \"AWS_REGION: $AWS_REGION\"'"
+  },
+  "keywords": [
+    "website",
+    "aws",
+    "s3",
+    "cloudfront"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "dotenv-cli": "^7.3.0",
+    "live-server": "^1.2.2"
+  }
+}
